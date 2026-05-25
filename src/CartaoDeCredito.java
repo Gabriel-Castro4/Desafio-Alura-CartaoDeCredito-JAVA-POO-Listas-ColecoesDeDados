@@ -1,11 +1,4 @@
-import java.util.Scanner;
-
-
-
 public class CartaoDeCredito {
-
-    Scanner scanner = new Scanner(System.in);
-
     private int limiteDoCartao;
 
     public int getLimiteDoCartao() {

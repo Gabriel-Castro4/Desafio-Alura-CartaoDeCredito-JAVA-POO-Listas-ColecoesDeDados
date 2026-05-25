@@ -1,27 +1,36 @@
-public class CartaoDeCredito {
-    private int limiteDoCartao;
+import java.util.ArrayList;
+import java.util.List;
 
-    public int getLimiteDoCartao() {
-        return limiteDoCartao;
+public class CartaoDeCredito{
+    private double limte;
+    private double saldo;
+    private List<Compras> compras;
+
+    public CartaoDeCredito(double limte) {
+        this.limte = limte;
+        this.saldo = limte;
+        this.compras = new ArrayList<>();
     }
 
-    public void setLimiteDoCartao(int limiteDoCartao) {
-        this.limiteDoCartao = limiteDoCartao;
-    }
-
-    /*public int compras() {
-        System.out.println("Digite a descrição do produto: ");
-        String produto = scanner.next();
-        System.out.println("Digite o valor da compra: ");
-        compra = scanner.nextInt();
-        if (compra > limiteDoCartao){
-            System.out.println("Saldo insuficiente");
+    public boolean lancaCompra(Compras compra){
+        if (this.saldo > compra.getValor()){
+            this.saldo -= compra.getValor();
+            this.compras.add(compra);
+            return true;
         }
-        historicoDeCompras++;
-        System.out.println(getLimiteDoCartao());
-        System.out.println(getHistoricoDeCompras());
-           return limiteDoCartao - compra;
+        return false;
+    }
 
+    public double getLimte() {
+        return limte;
+    }
 
-    }*/
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public List<Compras> getCompras() {
+        return compras;
+    }
+
 }
